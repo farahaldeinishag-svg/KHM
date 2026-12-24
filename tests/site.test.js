@@ -8,6 +8,9 @@ const root = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 const script = fs.readFileSync(path.join(root, "script.js"), "utf8");
+const privacy = fs.readFileSync(path.join(root, "privacy.html"), "utf8");
+const privacyScript = fs.readFileSync(path.join(root, "privacy.js"), "utf8");
+const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 
 function loadTranslations() {
   const boundary = script.indexOf("const languageSelect=");
@@ -80,4 +83,26 @@ test("stylesheet has balanced rule blocks and reduced-motion support", () => {
   assert.equal(balance, 0);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /summary:focus-visible/);
+});
+
+
+test("privacy policy is reachable, multilingual and accurately documents data handling", () => {
+  assert.match(html, /href="\/privacy\.html"/);
+  assert.match(privacy, /rel="canonical" href="https:\/\/khm-agency\.vercel\.app\/privacy\.html"/);
+  for (const language of ["ar", "en", "fr", "sw"]) {
+    assert.match(privacyScript, new RegExp("^" + language + ":\\s*\\{", "m"));
+  }
+  for (const phrase of ["WhatsApp", "Google Fonts", "Vercel", "localStorage"]) {
+    assert.match(privacyScript, new RegExp(phrase, "i"));
+  }
+  assert.match(sitemap, /privacy\.html/);
+});
+
+test("security headers and custom not-found page are configured", () => {
+  const config = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));
+  const headers = config.headers[0].headers;
+  for (const name of ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"]) {
+    assert.ok(headers.some((header) => header.key === name), name + " header missing");
+  }
+  assert.ok(fs.existsSync(path.join(root, "404.html")), "custom 404 page missing");
 });
