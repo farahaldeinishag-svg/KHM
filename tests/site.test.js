@@ -109,7 +109,7 @@ test("security headers and custom not-found page are configured", () => {
 
 
 test("structured data describes KHM's actual service catalogue", () => {
-  const match = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+  const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(match, "JSON-LD block missing");
   const organization = JSON.parse(match[1]);
   assert.equal(organization["@type"], "Organization");
