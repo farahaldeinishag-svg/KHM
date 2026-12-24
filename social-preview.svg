@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">KHM Digital Services</title>
+<desc id="desc">Website design and development for businesses and organisations across Africa.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081b2a"/><stop offset="1" stop-color="#123b4a"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7e4d8"/><stop offset="1" stop-color="#0d9d91"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#0d9d91" stop-opacity=".42"/><stop offset="1" stop-color="#0d9d91" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="1000" cy="160" r="360" fill="url(#glow)"/>
+<circle cx="1040" cy="520" r="230" fill="none" stroke="#b7e4d8" stroke-opacity=".12" stroke-width="2"/>
+<circle cx="1040" cy="520" r="170" fill="none" stroke="#b7e4d8" stroke-opacity=".10" stroke-width="2"/>
+<path d="M0 520 C250 420 430 700 720 540 S1080 440 1200 500" fill="none" stroke="#b7e4d8" stroke-opacity=".10" stroke-width="2"/>
+<rect x="86" y="92" width="118" height="118" rx="26" fill="#b7e4d8"/>
+<text x="145" y="170" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="800" letter-spacing="-5" fill="#081b2a">K<tspan fill="#0d9d91">H</tspan>M</text>
+<text x="86" y="286" fill="#b7e4d8" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="5">DIGITAL SERVICES</text>
+<text x="86" y="380" fill="#ffffff" font-family="Arial,sans-serif" font-size="62" font-weight="700">Your idea deserves</text>
+<text x="86" y="455" fill="#b7e4d8" font-family="Arial,sans-serif" font-size="62" font-weight="700">a stronger digital presence.</text>
+<text x="88" y="535" fill="#d6e5e4" font-family="Arial,sans-serif" font-size="22" letter-spacing="2">WEBSITE DESIGN  •  DEVELOPMENT  •  SUPPORT</text>
+<rect x="86" y="574" width="62" height="6" rx="3" fill="#0d9d91"/>
+<text x="1114" y="580" text-anchor="end" fill="#d6e5e4" font-family="Arial,sans-serif" font-size="20" letter-spacing="3">AFRICA</text>
+</svg>
