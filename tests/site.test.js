@@ -67,7 +67,7 @@ test("commercial and branding constraints are preserved", () => {
   assert.doesNotMatch(html, /(?:USD|UGX|SDG)\s?\d+|\$\s?\d+/i);
   assert.doesNotMatch(html, /watermark|made with/i);
   assert.doesNotMatch(html, /EST\. 2026/);
-  assert.doesNotMatch(html, /\\\\n/);
+  assert.doesNotMatch(html, /\\n/);
 });
 
 test("stylesheet has balanced rule blocks and reduced-motion support", () => {
