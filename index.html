@@ -4,38 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081b2a">
-  <meta name="description" content="خليك مبسوط للخدمات الرقمية KHM — نصمم ونطور مواقع إلكترونية تساعد أعمالك على النمو في أفريقيا.">
+  <meta name="description" id="metaDescription" content="خليك مبسوط للخدمات الرقمية KHM — نصمم ونطور مواقع إلكترونية تساعد أعمالك على النمو في أفريقيا.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://khm-agency.vercel.app/">
   <meta property="og:url" content="https://khm-agency.vercel.app/">
-  <meta property="og:locale" content="ar">
+  <meta property="og:locale" id="ogLocale" content="ar">
   <meta name="twitter:card" content="summary">
-  <meta property="og:title" content="KHM | خليك مبسوط للخدمات الرقمية">
-  <meta property="og:description" content="مواقع إلكترونية تصنع حضوراً رقمياً يليق بطموحك.">
+  <meta name="twitter:title" id="twitterTitle" content="KHM | خليك مبسوط للخدمات الرقمية">
+  <meta name="twitter:description" id="twitterDescription" content="مواقع إلكترونية تصنع حضوراً رقمياً يليق بطموحك.">
+  <meta property="og:title" id="ogTitle" content="KHM | خليك مبسوط للخدمات الرقمية">
+  <meta property="og:description" id="ogDescription" content="مواقع إلكترونية تصنع حضوراً رقمياً يليق بطموحك.">
   <meta property="og:type" content="website">
   <title>KHM | خليك مبسوط للخدمات الرقمية</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"خليك مبسوط للخدمات الرقمية","alternateName":"KHM Digital Services","url":"https://khm-agency.vercel.app/","email":"farahaldeinishag@gmail.com","areaServed":{"@type":"Continent","name":"Africa"},"knowsAbout":["Website design","Website development","E-commerce websites","Website maintenance","Search engine optimization","Website performance and security"]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#mainContent" data-i18n="skipLink">تجاوز إلى المحتوى</a>
   <div class="announcement" data-i18n="announcement">نحو حضور رقمي أقوى في أفريقيا — دعنا نبني شيئاً مميزاً معاً</div>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="KHM home">
+    <a class="brand" href="#home" aria-label="KHM home" data-i18n-aria="homeLabel">
       <span class="brand-mark">K<span>H</span>M</span>
       <span class="brand-copy"><strong>خليك مبسوط</strong><small>للخدمات الرقمية</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-controls="mainNav" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+    <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي" data-i18n-aria="navLabel">
       <a href="#services" data-i18n="navServices">خدماتنا</a>
       <a href="#about" data-i18n="navAbout">من نحن</a>
       <a href="#process" data-i18n="navProcess">كيف نعمل</a>
       <a href="#contact" data-i18n="navContact">تواصل معنا</a>
     </nav>
     <div class="header-actions">
-      <label class="language-picker"><span class="sr-only">Language</span><select id="languageSelect" aria-label="Select language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="sw">Kiswahili</option></select></label>
+      <label class="language-picker"><span class="sr-only">Language</span><select id="languageSelect" aria-label="Select language" data-i18n-aria="languageLabel"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="sw">Kiswahili</option></select></label>
       <a class="button button-small button-dark" href="#contact" data-i18n="startProject">ابدأ مشروعك</a>
     </div>
   </header>
@@ -95,7 +99,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="section-wrap footer-top"><a class="brand brand-footer" href="#home"><span class="brand-mark">K<span>H</span>M</span><span class="brand-copy"><strong>خليك مبسوط</strong><small>للخدمات الرقمية</small></span></a><p data-i18n="footerLine">نبني حضوراً رقمياً يساعد أفكارك على الوصول.</p><a class="back-top" href="#home" aria-label="Back to top">↑</a></div><div class="section-wrap footer-bottom"><span>© <span id="year"></span> KHM Digital Services</span><span data-i18n="footerRights">جميع الحقوق محفوظة</span><span>AFRICA · DIGITAL FIRST</span></div></footer>
+  <footer class="site-footer"><div class="section-wrap footer-top"><a class="brand brand-footer" href="#home"><span class="brand-mark">K<span>H</span>M</span><span class="brand-copy"><strong>خليك مبسوط</strong><small>للخدمات الرقمية</small></span></a><p data-i18n="footerLine">نبني حضوراً رقمياً يساعد أفكارك على الوصول.</p><a class="back-top" href="#home" aria-label="Back to top" data-i18n-aria="backToTop">↑</a></div><div class="section-wrap footer-bottom"><span>© <span id="year"></span> KHM Digital Services</span><span data-i18n="footerRights">جميع الحقوق محفوظة</span><span>AFRICA · DIGITAL FIRST</span></div></footer>
   <script src="script.js"></script>
 </body>
 </html>
