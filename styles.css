@@ -20,3 +20,21 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .faq-item[open] summary:after{content:"−"}
 .faq-item p{margin:0;padding:0 42px 24px 8px;color:var(--muted);font-size:13px;line-height:1.95;max-width:780px}
 @media(max-width:700px){.faq-section{padding-top:78px;padding-bottom:82px}.faq-item summary{font-size:14px;padding-top:20px;padding-bottom:20px}.faq-item p{font-size:12px;padding-bottom:20px}}
+
+/* Legal and error pages */
+.legal-page{max-width:900px;padding-top:82px;padding-bottom:90px;min-height:65vh}
+.legal-page h1{font-size:clamp(38px,5vw,58px);line-height:1.2;margin:18px 0 10px;color:var(--navy)}
+.legal-updated{font-size:12px;color:var(--muted);margin-bottom:38px}
+.legal-content{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(22px,4vw,42px)}
+.legal-content section+section{border-top:1px solid var(--line);margin-top:24px;padding-top:22px}
+.legal-content h2{font-size:18px;margin-bottom:10px;color:var(--navy)}
+.legal-content p{font-size:14px;line-height:2.05;color:#5f7078;margin:0}
+.legal-content a{color:var(--teal);text-decoration:underline}
+.legal-back{margin-top:28px}
+.legal-header{position:relative}
+.footer-bottom a{color:#b7e4d8}
+.error-page{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+.error-page .error-code{font:800 clamp(90px,18vw,170px)/.9 var(--font-en);color:var(--teal);letter-spacing:-.08em;margin:18px 0}
+.error-page h1{font-size:clamp(32px,5vw,54px);margin:0}
+.error-page>p:not(.error-code){color:var(--muted);font-size:15px;margin-bottom:16px}
+@media(max-width:700px){.legal-page{padding-top:55px;padding-bottom:65px}.legal-content{padding:22px 18px}.legal-content p{font-size:13px}}
