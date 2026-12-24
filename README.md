@@ -12,6 +12,16 @@ Official multilingual website for KHM, a digital agency focused on website desig
 ## Run locally
 Open `index.html` in a browser, or serve the folder with any static HTTP server.
 
+## Quality checks
+Run the dependency-free static website checks with Node.js 18 or newer:
+
+```bash
+node --test tests/site.test.js
+node --check script.js
+```
+
+The checks cover metadata, internal links, unique IDs, four-language translation coverage, contact form safeguards, service options, FAQ presence, pricing policy and basic stylesheet integrity.
+
 ## Deploy
 This is a static website. It can be deployed directly from this repository using GitHub Pages, Vercel, Netlify or any static hosting provider. For Vercel, import this repository and keep the framework preset as **Other** with no build command; the output directory is the repository root.
 
