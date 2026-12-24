@@ -1,0 +1,83 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const test = require("node:test");
+const assert = require("node:assert/strict");
+
+const root = path.resolve(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+const script = fs.readFileSync(path.join(root, "script.js"), "utf8");
+
+function loadTranslations() {
+  const boundary = script.indexOf("const languageSelect=");
+  assert.notEqual(boundary, -1, "language controller should follow translation data");
+  const sandbox = { module: { exports: {} } };
+  vm.runInNewContext(
+    script.slice(0, boundary) + "\nmodule.exports = translations;",
+    sandbox
+  );
+  return sandbox.module.exports;
+}
+
+test("document has essential language and SEO metadata", () => {
+  assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/khm-agency\.vercel\.app\/">/);
+  assert.match(html, /property="og:image"/);
+  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+});
+
+test("all internal anchors resolve and IDs are unique", () => {
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(new Set(ids).size, ids.length, "duplicate HTML IDs found");
+  const idSet = new Set(ids);
+  const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+  const broken = [...new Set(anchors.filter((anchor) => !idSet.has(anchor)))];
+  assert.deepEqual(broken, []);
+});
+
+test("all visible translation keys exist in all four languages", () => {
+  const keys = [...new Set(
+    [...html.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)].map((match) => match[1])
+  )];
+  const translations = loadTranslations();
+  for (const language of ["ar", "en", "fr", "sw"]) {
+    const missing = keys.filter((key) => !Object.hasOwn(translations[language], key));
+    assert.deepEqual(missing, [], `missing ${language} translations`);
+  }
+});
+
+test("contact form keeps required fields and user-controlled WhatsApp sending", () => {
+  assert.match(html, /<form[^>]*id="contactForm"/);
+  for (const field of ["name", "email", "project", "message"]) {
+    assert.match(html, new RegExp(`name="${field}"[^>]*required|<[^>]*name="${field}"[^>]*required`));
+  }
+  assert.match(script, /https:\/\/wa\.me\/256758698544\?text=/);
+  assert.match(html, /formHint/);
+});
+
+test("FAQ is present and service options cover all advertised categories", () => {
+  assert.equal((html.match(/class="faq-item"/g) || []).length, 4);
+  for (const value of ["Website", "E-commerce", "Maintenance", "SEO", "Security", "ContentAutomation", "Other"]) {
+    assert.match(html, new RegExp(`value="${value}"`));
+  }
+});
+
+test("commercial and branding constraints are preserved", () => {
+  assert.doesNotMatch(html, /(?:USD|UGX|SDG)\s?\d+|\$\s?\d+/i);
+  assert.doesNotMatch(html, /watermark|made with/i);
+  assert.doesNotMatch(html, /EST\. 2026/);
+  assert.doesNotMatch(html, /\\\\n/);
+});
+
+test("stylesheet has balanced rule blocks and reduced-motion support", () => {
+  let balance = 0;
+  for (const character of css) {
+    if (character === "{") balance += 1;
+    if (character === "}") balance -= 1;
+    assert.ok(balance >= 0, "unexpected closing brace in stylesheet");
+  }
+  assert.equal(balance, 0);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /summary:focus-visible/);
+});
