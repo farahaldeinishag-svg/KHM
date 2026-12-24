@@ -1,0 +1,26 @@
+# KHM — Khaleek Mabsout Digital Services
+
+Official multilingual website for KHM, a digital agency focused on website design and development for clients across Africa.
+
+## Included
+- Responsive, mobile-first website
+- Arabic (default, RTL), English, French and Swahili language switching
+- Service overview, agency introduction, delivery process and contact section
+- Contact form that prepares a WhatsApp message for the visitor to review and send
+- No builder branding, watermark, paid framework or build step
+
+## Run locally
+Open `index.html` in a browser, or serve the folder with any static HTTP server.
+
+## Deploy
+This is a static website. It can be deployed directly from this repository using GitHub Pages, Vercel, Netlify or any static hosting provider. For Vercel, import this repository and keep the framework preset as **Other** with no build command; the output directory is the repository root.
+
+## Before public launch
+1. Confirm the public contact numbers and email address in `index.html`.
+2. Connect a custom domain if available.
+3. Add only verified portfolio work, testimonials and client logos after receiving permission.
+4. Test the WhatsApp contact flow on mobile.
+5. Review translations and local legal/privacy requirements for the markets served.
+
+## Pricing policy
+KHM does not publish fixed prices on the website. Each quotation is prepared after understanding the client's scope, timeline, requirements and operating costs.
