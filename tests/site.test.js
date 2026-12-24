@@ -106,3 +106,21 @@ test("security headers and custom not-found page are configured", () => {
   }
   assert.ok(fs.existsSync(path.join(root, "404.html")), "custom 404 page missing");
 });
+
+
+test("structured data describes KHM's actual service catalogue", () => {
+  const match = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+  assert.ok(match, "JSON-LD block missing");
+  const organization = JSON.parse(match[1]);
+  assert.equal(organization["@type"], "Organization");
+  assert.equal(organization.hasOfferCatalog.itemListElement.length, 6);
+  assert.equal(organization.areaServed.name, "Africa");
+});
+
+test("privacy link label is translated in every language", () => {
+  const translations = loadTranslations();
+  assert.deepEqual(
+    ["ar", "en", "fr", "sw"].map((language) => translations[language].privacyLink),
+    ["سياسة الخصوصية", "Privacy policy", "Politique de confidentialité", "Sera ya faragha"]
+  );
+});
