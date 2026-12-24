@@ -5,7 +5,7 @@ Official multilingual website for KHM, a digital agency focused on website desig
 ## Included
 - Responsive, mobile-first website
 - Arabic (default, RTL), English, French and Swahili language switching
-- Service overview, agency introduction, delivery process and contact section
+- Service overview, agency introduction, delivery process, FAQ and contact section\n- Four-language privacy policy explaining the WhatsApp contact flow and third-party services\n- Custom 404 page and baseline security response headers\n- Dependency-free automated regression tests
 - Contact form that prepares a WhatsApp message for the visitor to review and send
 - No builder branding, watermark, paid framework or build step
 
@@ -20,7 +20,7 @@ node --test tests/site.test.js
 node --check script.js
 ```
 
-The checks cover metadata, internal links, unique IDs, four-language translation coverage, contact form safeguards, service options, FAQ presence, pricing policy and basic stylesheet integrity.
+The checks cover SEO metadata, internal links, unique IDs, four-language translation coverage, contact flow, service options, pricing policy, branding constraints and responsive/accessibility styles.
 
 ## Deploy
 This is a static website. It can be deployed directly from this repository using GitHub Pages, Vercel, Netlify or any static hosting provider. For Vercel, import this repository and keep the framework preset as **Other** with no build command; the output directory is the repository root.
