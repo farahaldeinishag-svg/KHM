@@ -8,7 +8,7 @@ body[dir="ltr"] .brand-copy{font-family:var(--font-ar)}body[dir="ltr"] .hero h1,
 /* Accessibility and keyboard navigation improvements */
 .skip-link{position:fixed;top:10px;inset-inline-start:10px;z-index:1000;padding:12px 16px;background:var(--navy);color:#fff;border-radius:6px;transform:translateY(-160%);transition:transform .2s}
 .skip-link:focus{transform:translateY(0)}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* Frequently asked questions */
 .faq-section{padding-top:105px;padding-bottom:110px}
