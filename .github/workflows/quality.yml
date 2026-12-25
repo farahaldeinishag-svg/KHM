@@ -20,7 +20,9 @@ jobs:
         with:
           node-version: 22
       - name: Check JavaScript syntax
-        run: node --check script.js
+        run: |
+          node --check script.js
           node --check privacy.js
+          node --check services/service-pages.js
       - name: Run website smoke tests
         run: node --test tests/site.test.js
