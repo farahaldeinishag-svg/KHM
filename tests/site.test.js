@@ -137,3 +137,9 @@ test("dedicated service pages are indexable and included in sitemap", () => {
   }
   assert.equal((html.match(/class="service-link"/g) || []).length, 6);
 });
+
+test("project enquiry form has optional qualification fields in all languages", () => {
+  for (const field of ["organisation", "entityType", "websiteStatus", "timeline"]) assert.match(html, new RegExp('name="' + field + '"'));
+  for (const label of ["formOrg", "formEntityType", "formWebsiteStatus", "formTimeline"]) assert.match(html, new RegExp('data-i18n="' + label + '"'));
+  for (const phrase of ["whatsappOrg", "whatsappEntityType", "whatsappWebsiteStatus", "whatsappTimeline"]) assert.match(script, new RegExp(phrase));
+});
