@@ -5,7 +5,10 @@ Official multilingual website for KHM, a digital agency focused on website desig
 ## Included
 - Responsive, mobile-first website
 - Arabic (default, RTL), English, French and Swahili language switching
-- Service overview, agency introduction, delivery process, FAQ and contact section\n- Four-language privacy policy explaining the WhatsApp contact flow and third-party services\n- Custom 404 page and baseline security response headers\n- Dependency-free automated regression tests
+- Service overview, agency introduction, delivery process, FAQ and contact section
+- Four-language privacy policy explaining the WhatsApp contact flow and third-party services
+- Custom 404 page and baseline security response headers
+- Dependency-free automated regression tests
 - Contact form that prepares a WhatsApp message for the visitor to review and send
 - No builder branding, watermark, paid framework or build step
 
