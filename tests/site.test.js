@@ -146,8 +146,8 @@ test("project enquiry form has optional qualification fields in all languages", 
 
 test("service enquiry links preselect the requested service", () => {
   assert.match(script, /new URLSearchParams\(window\.location\.search\)/);
-  for (const [path, value] of [["web-design.html", "Website"], ["ecommerce.html", "E-commerce"], ["maintenance.html", "Maintenance"], ["seo.html", "SEO"], ["security-performance.html", "Security"], ["content-automation.html", "ContentAutomation"]]) {
-    const page = fs.readFileSync(path.join(root, "services", path), "utf8");
+  for (const [pageName, value] of [["web-design.html", "Website"], ["ecommerce.html", "E-commerce"], ["maintenance.html", "Maintenance"], ["seo.html", "SEO"], ["security-performance.html", "Security"], ["content-automation.html", "ContentAutomation"]]) {
+    const page = fs.readFileSync(path.join(root, "services", pageName), "utf8");
     assert.match(page, new RegExp('service=' + value));
   }
 });
