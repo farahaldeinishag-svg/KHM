@@ -143,3 +143,11 @@ test("project enquiry form has optional qualification fields in all languages", 
   for (const label of ["formOrg", "formEntityType", "formWebsiteStatus", "formTimeline"]) assert.match(html, new RegExp('data-i18n="' + label + '"'));
   for (const phrase of ["whatsappOrg", "whatsappEntityType", "whatsappWebsiteStatus", "whatsappTimeline"]) assert.match(script, new RegExp(phrase));
 });
+
+test("service enquiry links preselect the requested service", () => {
+  assert.match(script, /new URLSearchParams\(window\.location\.search\)/);
+  for (const [path, value] of [["web-design.html", "Website"], ["ecommerce.html", "E-commerce"], ["maintenance.html", "Maintenance"], ["seo.html", "SEO"], ["security-performance.html", "Security"], ["content-automation.html", "ContentAutomation"]]) {
+    const page = fs.readFileSync(path.join(root, "services", path), "utf8");
+    assert.match(page, new RegExp('service=' + value));
+  }
+});
