@@ -124,3 +124,16 @@ test("privacy link label is translated in every language", () => {
     ["سياسة الخصوصية", "Privacy policy", "Politique de confidentialité", "Sera ya faragha"]
   );
 });
+
+test("dedicated service pages are indexable and included in sitemap", () => {
+  const services = ["web-design", "ecommerce", "maintenance", "seo", "security-performance", "content-automation"];
+  for (const service of services) {
+    const page = fs.readFileSync(path.join(root, "services", service + ".html"), "utf8");
+    assert.match(page, /<title>[^<]+<\/title>/);
+    assert.match(page, /name="description"/);
+    assert.match(page, /rel="canonical"/);
+    assert.match(page, /application\/ld\+json/);
+    assert.match(sitemap, new RegExp("services/" + service + "\\.html"));
+  }
+  assert.equal((html.match(/class="service-link"/g) || []).length, 6);
+});
