@@ -95,6 +95,13 @@ function setLanguage(lang){
 }
 languageSelect.addEventListener("change",e=>setLanguage(e.target.value));
 try{setLanguage(localStorage.getItem("khm-language")||"ar")}catch(e){setLanguage("ar")}
+const requestedService=new URLSearchParams(window.location.search).get("service");
+if(requestedService){
+ const serviceSelect=document.querySelector('#contactForm [name="project"]');
+ if(serviceSelect&&[...serviceSelect.options].some(option=>option.value===requestedService)){
+  serviceSelect.value=requestedService;
+ }
+}
 menuToggle.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",(translations[document.documentElement.lang]||translations.ar)[open?"menuClose":"menuOpen"])});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mainNav.classList.contains("open")){mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label",(translations[document.documentElement.lang]||translations.ar).menuOpen);menuToggle.focus()}});
 mainNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label",(translations[document.documentElement.lang]||translations.ar).menuOpen)}));
